@@ -1,0 +1,10 @@
+# Local secrets
+.env
+.env.*
+!examples/.env.example
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,16 @@
+{
+  "_comment": "Template for an OpenAI-compatible endpoint. Placeholders only; never put a real key in a committed file.",
+  "base_url": "https://api.ofox.ai/v1",
+  "chat_completions_path": "/chat/completions",
+  "auth_header": "Authorization: Bearer <YOUR_API_KEY>",
+  "model": "openai/gpt-5.4",
+  "smoke_request": {
+    "messages": [{"role": "user", "content": "Reply with OK only."}],
+    "max_tokens": 16
+  },
+  "sources": {
+    "setup_tutorial_en": "https://jxzne.com/en/openai-compatible-base-url.html",
+    "setup_tutorial_zh": "https://jxzne.com/openai-compatible-base-url.html",
+    "dated_smoke_test": "https://jxzne.com/en/case-study.html"
+  }
+}
