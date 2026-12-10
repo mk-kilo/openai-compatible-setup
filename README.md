@@ -58,6 +58,10 @@ The script sends one non-streaming `POST <base URL>/chat/completions` with the p
 
 Exit codes: `0` passed, `1` failed, `2` no request was sent because the key is missing or cannot be used in an HTTP header.
 
+## Estimate cost
+
+Once the smoke test passes, [TokenHubs](https://tokenhubs.dev/?model=anthropic/claude-sonnet-5.5&in=8000&out=1500&vol=3000&unit=month&cache=35&utm_source=github) estimates the monthly API cost for a chosen model. Enter tokens per request, request volume, and cache hit rate. A share link saves those inputs and recalculates them at the prices listed when you open the link.
+
 ## Dated smoke-test record
 
 The [Ofox API Smoke Test Results](https://jxzne.com/en/case-study.html) page records one run on **2026-11-26 (UTC)**. Three protocol calls each returned HTTP 200:
@@ -77,14 +81,10 @@ The script in this repo covers **Chat Completions only**. The source script that
 - Ofox marks direct Cursor integration as unsuitable. Codex and Claude Code do not necessarily use Chat Completions, and the jxzne tutorials say those clients have not been verified.
 - The config files are templates. Filling in a base URL in a tool is not a test that the tool works with the provider.
 
-## Estimate cost
-
-[TokenHubs](https://tokenhubs.dev/?model=anthropic/claude-sonnet-5.5&in=8000&out=1500&vol=3000&unit=month&cache=35) is an English AI API cost calculator. A share link saves the inputs (model, tokens per request, request volume, cache hit rate) and recalculates them at the prices listed when you open the link.
-
 ## Disclosure
 
 jxzne.com and tokenhubs.dev are Ofox affiliate sites and may earn a commission if you sign up for Ofox through them. This README links to the tutorial and the smoke-test page, not to a referral link.
 
 ## 中文说明
 
-这是 OpenAI 兼容 API 配置的配套文件，包含配置模板、一个最小 smoke 测试脚本和排错说明。Ofox 的 OpenAI 兼容 base URL 是 `https://api.ofox.ai/v1`。配置步骤见 [中文教程](https://jxzne.com/openai-compatible-base-url.html)。[实测记录页](https://jxzne.com/en/case-study.html) 记录了 2026-11-26（UTC）三次协议调用都返回 HTTP 200。这不能证明长期可用、流式输出、工具调用，也不能证明 Codex CLI 或 Claude Code 端到端兼容。本仓库不声称 Codex CLI、Claude Code 或 Cursor 已经验证兼容。jxzne.com 和 tokenhubs.dev 是 Ofox 联盟推广站，可能获得佣金。
+这是 OpenAI 兼容 API 配置的配套文件，包含配置模板、一个最小 smoke 测试脚本和排错说明。Ofox 的 OpenAI 兼容 base URL 是 `https://api.ofox.ai/v1`。配置步骤见 [中文教程](https://jxzne.com/openai-compatible-base-url.html)。[实测记录页](https://jxzne.com/en/case-study.html) 记录了 2026-11-26（UTC）三次协议调用都返回 HTTP 200。这不能证明长期可用、流式输出、工具调用，也不能证明 Codex CLI 或 Claude Code 端到端兼容。本仓库不声称 Codex CLI、Claude Code 或 Cursor 已经验证兼容。请求通过后，可以用 [TokenHubs](https://tokenhubs.dev/?utm_source=github) 估算这种调用的月费用。jxzne.com 和 tokenhubs.dev 是 Ofox 联盟推广站，可能获得佣金。
